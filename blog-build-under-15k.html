@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>How to Build a Tiny Home for Under $15K – Tiny Home Living</title>
+    <meta name="description" content="Complete step-by-step guide to building a tiny house for under $15,000. Materials list, tools, budget, and labor-saving tips. No experience needed."/>
+    <meta name="robots" content="index, follow"/>
+    <link rel="canonical" href="https://tinyhomeliving.netlify.app/blog-build-under-15k.html"/>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="How to Build a Tiny Home for Under $15K"/>
+    <meta property="og:description" content="Step-by-step blueprint including materials, tools, and labor-saving hacks. No prior experience needed."/>
+    <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200"/>
+    <meta property="og:url" content="https://tinyhomeliving.netlify.app/blog-build-under-15k.html"/>
+    <meta property="og:type" content="article"/>
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="How to Build a Tiny Home for Under $15K – Tiny Home Living"/>
+    <meta name="twitter:description" content="Complete step-by-step guide to building a tiny house for under $15,000. Materials list, tools, budget, and labor-saving tips."/>
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200"/>
+
+    <!-- Font Awesome 6 (free) - carga diferida -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0b0e17; --bg2: #111520; --card: #171c2a; --border: #262d3d;
+            --text: #e8edf5; --text2: #9aa5b9; --accent: #3b82f6; --accent2: #22d3ee;
+            --gradient: linear-gradient(135deg, #3b82f6, #22d3ee);
+            --radius: 18px; --transition: 0.35s cubic-bezier(.4,0,.2,1);
+        }
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { color: var(--accent2); }
+        .container { max-width: 750px; margin: 0 auto; padding: 0 24px; }
+
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(11,14,23,0.96); border-bottom: 1px solid var(--border); padding: 14px 0;
+        }
+        .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
+        .logo {
+            font-size: 1.4rem; font-weight: 800;
+            background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .logo i { margin-right: 6px; -webkit-text-fill-color: unset; color: var(--accent); }
+        nav a { margin-left: 24px; font-size: 0.9rem; font-weight: 500; color: var(--text2); }
+        nav a:hover { color: var(--text); }
+
+        .article { padding: 120px 0 60px; }
+        .article .tag { display: inline-block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent2); margin-bottom: 8px; }
+        .article h1 { font-size: 2.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 12px; letter-spacing: -1px; }
+        .article .meta { color: var(--text2); font-size: 0.85rem; margin-bottom: 28px; }
+        .article .meta i { margin-right: 4px; }
+        .article .featured-img { width: 100%; border-radius: var(--radius); margin-bottom: 28px; }
+        .article h2 { font-size: 1.4rem; font-weight: 700; margin: 32px 0 12px; color: var(--accent2); }
+        .article h3 { font-size: 1.1rem; font-weight: 700; margin: 24px 0 8px; }
+        .article p { color: var(--text2); margin-bottom: 14px; font-size: 1rem; }
+        .article ul, .article ol { color: var(--text2); margin: 8px 0 16px 24px; }
+        .article ul li, .article ol li { margin-bottom: 8px; }
+        .article ul li i { color: var(--accent); margin-right: 8px; }
+
+        .affiliate-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin: 20px 0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+        .affiliate-box img { width: 80px; height: 80px; border-radius: 8px; object-fit: cover; }
+        .affiliate-box h4 { font-size: 1rem; font-weight: 600; }
+        .affiliate-box p { font-size: 0.85rem; color: var(--text2); margin-bottom: 6px; }
+        .affiliate-box a { font-weight: 600; font-size: 0.9rem; }
+
+        .cta-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; margin: 36px 0; }
+        .cta-box h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+        .cta-box p { color: var(--text2); margin-bottom: 16px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 50px;
+            font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; transition: var(--transition);
+            background: var(--gradient); color: #fff;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(59,130,246,0.35); }
+
+        .related-box {
+            background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 24px; margin: 40px 0;
+        }
+        .related-box h3 { font-size: 1.1rem; margin-bottom: 16px; color: var(--text); }
+        .related-box p { margin-bottom: 8px; font-size: 0.95rem; }
+
+        footer { border-top: 1px solid var(--border); padding: 30px 0 20px; text-align: center; margin-top: 40px; }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-bottom: 12px; }
+        .footer-links a { color: var(--text2); font-size: 0.85rem; }
+        .footer-links a:hover { color: var(--text); }
+        footer p { color: var(--text2); font-size: 0.8rem; }
+
+        @media (max-width: 600px) {
+            nav a { margin-left: 12px; font-size: 0.8rem; }
+            .article h1 { font-size: 1.6rem; }
+        }
+    </style>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XX0MVNF488"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XX0MVNF488');
+    </script>
+</head>
+<body>
+
+<header>
+    <div class="container nav-wrap">
+        <a href="index.html" class="logo"><i class="fas fa-home"></i> TinyHomeLiving</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <article class="article">
+        <div class="container">
+            <span class="tag"><i class="fas fa-hammer"></i> DIY Guide</span>
+            <h1>How to Build a Tiny Home for Under $15K</h1>
+            <p class="meta"><i class="fas fa-user"></i> By Alex Torres · <i class="fas fa-clock"></i> 12 min read · Updated June 2026</p>
+
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop" alt="Modern tiny house kitchen and living area" class="featured-img" loading="lazy"/>
+
+            <p>Can you really build a tiny house for under $15,000? <strong>Yes. Absolutely.</strong> Thousands of people have done it, and you can too — even if you've never built anything more complicated than a bookshelf.</p>
+            <p>In this complete guide, I'll show you exactly how to build a <strong>200 sq ft tiny home on a trailer</strong> for less than $15K. I've broken it down into clear steps with a detailed materials list, tools you'll need, and the exact order of operations.</p>
+
+            <h2>🛑 Before You Start: The Reality Check</h2>
+            <p>Building a tiny home for $15K requires three things:</p>
+            <ol>
+                <li><strong>You do the labor yourself</strong> (or with friends/family). Hiring a contractor doubles the cost.</li>
+                <li><strong>You source materials smartly</strong> — reclaimed, discounted, and bought in bulk.</li>
+                <li><strong>You keep it simple.</strong> No crazy architecture, no custom windows, no luxury finishes.</li>
+            </ol>
+            <p>If that sounds like you, let's get started.</p>
+
+            <h2>📋 The $15K Budget Breakdown</h2>
+            <p>Here's exactly where every dollar goes for a 200 sq ft tiny house on wheels:</p>
+            <ul>
+                <li><i class="fas fa-check"></i> <strong>Trailer:</strong> $2,500 — 7' x 20' flatbed trailer (buy used, inspect welds)</li>
+                <li><i class="fas fa-check"></i> <strong>Framing lumber:</strong> $1,800 — 2x4s, 2x6s for floor joists, studs, rafters</li>
+                <li><i class="fas fa-check"></i> <strong>Roofing:</strong> $800 — Corrugated metal panels (most cost-effective)</li>
+                <li><i class="fas fa-check"></i> <strong>Windows & Door:</strong> $600 — 2 recycled windows + exterior door from Habitat ReStore</li>
+                <li><i class="fas fa-check"></i> <strong>Siding:</strong> $500 — T1-11 plywood or reclaimed barn wood</li>
+                <li><i class="fas fa-check"></i> <strong>Insulation:</strong> $400 — Rigid foam board + spray foam for gaps</li>
+                <li><i class="fas fa-check"></i> <strong>Electrical:</strong> $300 — Wire, breaker box, outlets, switch, light fixtures</li>
+                <li><i class="fas fa-check"></i> <strong>Plumbing:</strong> $200 — PEX pipes, faucet, water lines</li>
+                <li><i class="fas fa-check"></i> <strong>Interior finishes:</strong> $1,200 — Plywood walls, vinyl flooring, paint, trim</li>
+                <li><i class="fas fa-check"></i> <strong>Kitchen:</strong> $400 — Propane cooktop, sink, countertop (butcher block + DIY)</li>
+                <li><i class="fas fa-check"></i> <strong>Bathroom:</strong> $600 — Composting toilet + shower kit</li>
+                <li><i class="fas fa-check"></i> <strong>Misc/Hardware:</strong> $400 — Screws, nails, brackets, sealant, flashing</li>
+                <li><i class="fas fa-check"></i> <strong>Permits:</strong> $300 — Building permit + inspection fees</li>
+                <li><i class="fas fa-check"></i> <strong>Contingency (10%):</strong> $1,000 — For unexpected costs</li>
+            </ul>
+            <p><strong>Total: ~$11,500</strong> (leaving you $3,500 for solar, appliances, or upgrades)</p>
+
+            <div class="affiliate-box">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80" alt="Power tools"/>
+                <div>
+                    <h4>🛠️ Essential Tool: Jackery Explorer 1000 v2</h4>
+                    <p>This solar generator powers all your tools on-site AND becomes your tiny home's energy system later. Dual use = huge savings.</p>
+                    <a href="https://www.amazon.com/dp/B0D7PPG25F?tag=tinyhomeliv0d-20" target="_blank" rel="nofollow sponsored">Check Price on Amazon →</a>
+                </div>
+            </div>
+
+            <h2>🧰 Tools You'll Need</h2>
+            <p>Don't buy everything new. Borrow from friends or rent from Home Depot:</p>
+            <ul>
+                <li><i class="fas fa-tools"></i> Circular saw (most important — get a good one)</li>
+                <li><i class="fas fa-tools"></i> Cordless drill + impact driver</li>
+                <li><i class="fas fa-tools"></i> Framing hammer (25 oz minimum)</li>
+                <li><i class="fas fa-tools"></i> Speed square + tape measure + level</li>
+                <li><i class="fas fa-tools"></i> Nail gun (you can rent this)</li>
+                <li><i class="fas fa-tools"></i> Ladder, sawhorses, chalk line</li>
+            </ul>
+
+            <div class="affiliate-box">
+                <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=150&q=80" alt="Camp stove"/>
+                <div>
+                    <h4>🔥 Tiny Kitchen Essential: Camp Chef Everest 2-Burner Stove</h4>
+                    <p>Compact, powerful, and runs on propane. Perfect for a tiny home kitchen. 20,000 BTU of cooking power.</p>
+                    <a href="https://www.amazon.com/dp/B004S3HDBO?tag=tinyhomeliv0d-20" target="_blank" rel="nofollow sponsored">Check Price on Amazon →</a>
+                </div>
+            </div>
+
+            <h2>🏗️ Step-by-Step Build Process</h2>
+
+            <h3>Step 1: Prepare the Trailer (Week 1)</h3>
+            <p>Remove the decking. Weld cross-members for extra support if needed. Paint the frame with rust-proof coating. Attach pressure-treated lumber for the subfloor base.</p>
+
+            <h3>Step 2: Floor System (Week 1-2)</h3>
+            <p>Frame 2x6 floor joists 16" on center. Install rigid foam insulation between joists. Lay 3/4" plywood subfloor. Tip: Use exterior-grade screws — they won't rust.</p>
+
+            <h3>Step 3: Wall Framing (Week 2-3)</h3>
+            <p>Build walls on the ground, then tip them up. Use 2x4 studs 16" on center. Don't forget window and door openings. Pro tip: Build one wall at a time and use a helper for lifting.</p>
+
+            <h3>Step 4: Roof (Week 3-4)</h3>
+            <p>Build rafters or trusses — 2x6 at 24" on center. Sheath with plywood. Install roofing felt and metal panels. Metal roofing is lighter, cheaper, and lasts longer than shingles.</p>
+
+            <h3>Step 5: Windows, Door & Siding (Week 4-5)</h3>
+            <p>Install windows and exterior door. Flash and seal everything with silicone. Install siding — T1-11 is cheap and looks great painted.</p>
+
+            <h3>Step 6: Electrical & Plumbing (Week 5-6)</h3>
+            <p>Run wires before insulating. Install breaker box, outlets, and switch boxes. Run PEX pipes for kitchen sink. Install vent fan for bathroom.</p>
+
+            <h3>Step 7: Insulation & Interior Walls (Week 6-7)</h3>
+            <p>Install rigid foam board insulation. Optionally add radiant barrier. Install plywood or shiplap walls. This transforms the space from "shed" to "home".</p>
+
+            <h3>Step 8: Finishes (Week 7-8)</h3>
+            <p>Paint walls. Install flooring (vinyl planks = cheapest + waterproof). Build kitchen cabinets from stock cabinets or reclaimed wood. Install composting toilet and shower.</p>
+
+            <div class="affiliate-box">
+                <img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?w=150&q=80" alt="Composting toilet"/>
+                <div>
+                    <h4>🚽 #1 Tiny Home Toilet: Nature's Head Composting Toilet</h4>
+                    <p>No plumbing, no odor, 5-year warranty. The gold standard for off-grid tiny homes. Over 800 5-star reviews.</p>
+                    <a href="https://www.amazon.com/dp/B009Z7EKIC?tag=tinyhomeliv0d-20" target="_blank" rel="nofollow sponsored">Check Price on Amazon →</a>
+                </div>
+            </div>
+
+            <h2>💡 8 Money-Saving Hacks</h2>
+            <ol>
+                <li><strong>Shop at Habitat ReStore</strong> — windows, doors, cabinets, and lumber at 50-80% off retail</li>
+                <li><strong>Buy lumber in bulk</strong> — lumber yards are cheaper than Home Depot for full bundles</li>
+                <li><strong>Use reclaimed materials</strong> — Craigslist, Facebook Marketplace, demolition sites</li>
+                <li><strong>Paint instead of replacing</strong> — old windows with minor scratches? Clean and paint the frames</li>
+                <li><strong>DIY cabinets</strong> — stock cabinets from IKEA or build your own from plywood</li>
+                <li><strong>Propane is cheaper than electric</strong> — for cooking and heating, propane wins on cost</li>
+                <li><strong>Get help, not a contractor</strong> — trade weekend labor with friends who need help with their projects</li>
+                <li><strong>Start small</strong> — build a 150 sq ft shell first. You can always expand or add a loft later</li>
+            </ol>
+
+            <h2>📚 Essential Reading Before You Build</h2>
+            <p>I recommend every first-time builder read <a href="https://www.amazon.com/dp/1465462708?tag=tinyhomeliv0d-20" target="_blank" rel="nofollow sponsored">Tiny House: Designing, Building & Living</a> by Andrew Morrison. It's the #1 tiny house book on Amazon and covers everything I've mentioned here in much more detail — plus dozens of floor plans and code requirements.</p>
+
+            <div class="cta-box">
+                <h3>🏡 Want the Complete Blueprint?</h3>
+                <p>Get our free Tiny Home Starter Kit with 5 floor plans, a full budget calculator, and a zoning checklist.</p>
+                <a href="index.html#newsletter" class="btn"><i class="fas fa-download"></i> Download Free Kit</a>
+            </div>
+
+            <!-- INTERNAL LINKING BLOCK (SILOING FOR SEO) -->
+            <div class="related-box">
+                <h3>📖 More Tiny House Guides</h3>
+                <p>→ <a href="blog-minimalism-10-items.html">10 Things You Actually Need in a Tiny Home</a></p>
+                <p>→ <a href="blog-solar-setup.html">Complete Off-Grid Solar Setup for Tiny Homes</a></p>
+                <p>→ <a href="blog-tiny-house-zoning.html">Tiny House Zoning & Permits: Complete Guide</a></p>
+            </div>
+
+            <p style="color:var(--text2); font-size:0.85rem; font-style:italic; margin-top:30px;"><strong>Disclosure:</strong> This post contains affiliate links. If you purchase through these links, we may earn a small commission at no extra cost to you. We only recommend products we personally use and trust.</p>
+        </div>
+    </article>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
+        <p>&copy; 2026 TinyHomeLiving. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- ARTICLE SCHEMA (CORREGIDO: dateModified = June 2026) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Build a Tiny Home for Under $15K",
+  "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200",
+  "genre": "Tiny House Guide",
+  "keywords": "tiny house, diy, build, budget, off-grid",
+  "url": "https://tinyhomeliving.netlify.app/blog-build-under-15k.html",
+  "datePublished": "2024-05-20",
+  "dateModified": "2026-06-06",
+  "description": "Complete step-by-step guide to building a tiny house for under $15,000. Materials list, tools, budget, and labor-saving tips. No experience needed.",
+  "author": {
+    "@type": "Person",
+    "name": "Alex Torres"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tiny Home Living",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://tinyhomeliving.netlify.app/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tinyhomeliving.netlify.app/blog-build-under-15k.html"
+  }
+}
+</script>
+
+</body>
+</html>

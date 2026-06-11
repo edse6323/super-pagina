@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tiny House Zoning & Permits Guide – Tiny Home Living</title>
+    <meta name="description" content="Complete guide to zoning laws, building permits, and legal considerations for tiny houses in the US."/>
+    <meta name="robots" content="index, follow"/>
+    <link rel="canonical" href="https://tinyhomeliving.netlify.app/blog-tiny-house-zoning.html"/>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Tiny House Zoning & Permits: The Complete Guide"/>
+    <meta property="og:description" content="State-by-state breakdown of zoning laws, building permits, and legal requirements for tiny houses on wheels and foundations."/>
+    <meta property="og:image" content="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200"/>
+    <meta property="og:url" content="https://tinyhomeliving.netlify.app/blog-tiny-house-zoning.html"/>
+    <meta property="og:type" content="article"/>
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="Tiny House Zoning & Permits: The Complete Guide – Tiny Home Living"/>
+    <meta name="twitter:description" content="Complete guide to zoning laws, building permits, and legal considerations for tiny houses in the US."/>
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200"/>
+
+    <!-- Font Awesome 6 - carga diferida -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0b0e17; --bg2: #111520; --card: #171c2a; --border: #262d3d;
+            --text: #e8edf5; --text2: #9aa5b9; --accent: #3b82f6; --accent2: #22d3ee;
+            --gradient: linear-gradient(135deg, #3b82f6, #22d3ee);
+            --radius: 18px; --transition: 0.35s cubic-bezier(.4,0,.2,1);
+        }
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { color: var(--accent2); }
+        .container { max-width: 750px; margin: 0 auto; padding: 0 24px; }
+
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(11,14,23,0.96); border-bottom: 1px solid var(--border); padding: 14px 0;
+        }
+        .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
+        .logo {
+            font-size: 1.4rem; font-weight: 800;
+            background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .logo i { margin-right: 6px; -webkit-text-fill-color: unset; color: var(--accent); }
+        nav a { margin-left: 24px; font-size: 0.9rem; font-weight: 500; color: var(--text2); }
+        nav a:hover { color: var(--text); }
+
+        .article { padding: 120px 0 60px; }
+        .article .tag { display: inline-block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent2); margin-bottom: 8px; }
+        .article h1 { font-size: 2.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 12px; letter-spacing: -1px; }
+        .article .meta { color: var(--text2); font-size: 0.85rem; margin-bottom: 28px; }
+        .article .meta i { margin-right: 4px; }
+        .article .featured-img { width: 100%; border-radius: var(--radius); margin-bottom: 28px; }
+        .article h2 { font-size: 1.4rem; font-weight: 700; margin: 32px 0 12px; color: var(--accent2); }
+        .article h3 { font-size: 1.1rem; font-weight: 700; margin: 24px 0 8px; color: var(--accent); }
+        .article p { color: var(--text2); margin-bottom: 14px; font-size: 1rem; }
+        .article ul, .article ol { color: var(--text2); margin: 8px 0 16px 24px; }
+        .article ul li, .article ol li { margin-bottom: 10px; }
+        .article ul li i, .article ol li i { color: var(--accent); margin-right: 8px; }
+
+        .cta-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; margin: 36px 0; }
+        .cta-box h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+        .cta-box p { color: var(--text2); margin-bottom: 16px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 50px;
+            font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; transition: var(--transition);
+            background: var(--gradient); color: #fff;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(59,130,246,0.35); }
+
+        .related-box {
+            background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 24px; margin: 40px 0;
+        }
+        .related-box h3 { font-size: 1.1rem; margin-bottom: 16px; color: var(--text); }
+        .related-box p { margin-bottom: 8px; font-size: 0.95rem; }
+
+        footer { border-top: 1px solid var(--border); padding: 30px 0 20px; text-align: center; margin-top: 40px; }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-bottom: 12px; }
+        .footer-links a { color: var(--text2); font-size: 0.85rem; }
+        .footer-links a:hover { color: var(--text); }
+        footer p { color: var(--text2); font-size: 0.8rem; }
+
+        @media (max-width: 600px) {
+            nav a { margin-left: 12px; font-size: 0.8rem; }
+            .article h1 { font-size: 1.6rem; }
+        }
+    </style>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XX0MVNF488"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XX0MVNF488');
+    </script>
+</head>
+<body>
+
+<header>
+    <div class="container nav-wrap">
+        <a href="index.html" class="logo"><i class="fas fa-home"></i> TinyHomeLiving</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <article class="article">
+        <div class="container">
+            <span class="tag"><i class="fas fa-gavel"></i> Legal Guide</span>
+            <h1>Tiny House Zoning & Permits: The Complete Guide</h1>
+            <p class="meta"><i class="fas fa-user"></i> By Alex Torres · <i class="fas fa-clock"></i> 10 min read</p>
+
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80" alt="Tiny house on a plot of land with trees zoning and permits guide" class="featured-img" loading="lazy"/>
+
+            <p>One of the biggest myths about tiny houses is that they're illegal everywhere. The truth is more nuanced: <strong>tiny houses are legal in most places, but the path to legality depends on how you classify your home.</strong></p>
+
+            <h2>🏠 The Three Classifications</h2>
+            <p>Your tiny house falls into one of three legal categories. Each has different requirements:</p>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> <strong>Tiny House on Wheels (THOW):</strong> Classified as an RV. Legal on RV parks and private land in most counties. No building permit needed, but you can't live in it full-time in some areas.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Tiny House on Foundation:</strong> Classified as an ADU (Accessory Dwelling Unit) or primary residence. Requires building permits and must meet IRC code.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Tiny House as a "Cabin" or "Rural Dwelling":</strong> In unincorporated rural areas, regulations are often much looser.</li>
+            </ul>
+
+            <h2>📋 State-by-State Quick Guide</h2>
+            <p>Regulations vary wildly by location. Here is a general overview, but always check your local county planning department:</p>
+            <ul>
+                <li><i class="fas fa-map-pin"></i> <strong>Most lenient:</strong> Texas, Colorado, Oregon, Washington, North Carolina, Missouri, Tennessee, Arizona, Florida</li>
+                <li><i class="fas fa-map-pin"></i> <strong>Moderate:</strong> California (varies by county), New York (upstate), Michigan, Georgia, Virginia</li>
+                <li><i class="fas fa-map-pin"></i> <strong>Most restrictive:</strong> New England states (Massachusetts, Connecticut, Rhode Island), New Jersey, Hawaii</li>
+            </ul>
+
+            <h2>✅ Checklist Before You Build</h2>
+            <p>Don't spend a dime on materials until you've checked these boxes:</p>
+            <ol>
+                <li><strong>Check county zoning:</strong> Call the county planning department. Ask: "Are tiny houses on wheels permitted for full-time residency?"</li>
+                <li><strong>Check minimum square footage:</strong> Some counties require a minimum of 400-1,000 sq ft. You may need a variance.</li>
+                <li><strong>Check HOA rules:</strong> If you're parking on land with an HOA, tiny houses are almost always prohibited.</li>
+                <li><strong>Apply for permits:</strong> For foundation homes, you need building, electrical, and plumbing permits.</li>
+                <li><strong>Certification:</strong> Consider getting your tiny house RVIA certified if it's on wheels — this makes parking in RV parks legal.</li>
+            </ol>
+
+            <div class="cta-box">
+                <h3>🏡 Download Your Zoning Checklist</h3>
+                <p>Get our free Tiny Home Starter Kit with a complete zoning & legal checklist for every state.</p>
+                <a href="index.html#newsletter" class="btn"><i class="fas fa-download"></i> Get Free Kit</a>
+            </div>
+
+            <!-- INTERNAL LINKING BLOCK -->
+            <div class="related-box">
+                <h3>📖 More Tiny House Guides</h3>
+                <p>→ <a href="blog-build-under-15k.html">How to Build a Tiny Home for Under $15K</a></p>
+                <p>→ <a href="blog-minimalism-10-items.html">10 Things You Actually Need in a Tiny Home</a></p>
+                <p>→ <a href="blog-solar-setup.html">Complete Off-Grid Solar Setup for Tiny Homes</a></p>
+            </div>
+
+            <p style="color:var(--text2); font-size:0.85rem; font-style:italic; margin-top:30px;"><strong>Disclosure:</strong> This post contains affiliate links. We earn a small commission at no extra cost to you.</p>
+        </div>
+    </article>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="blog-build-under-15k.html">Blog</a>
+            <a href="blog-minimalism-10-items.html">Minimalism Guide</a>
+            <a href="blog-solar-setup.html">Solar Guide</a>
+            <a href="blog-tiny-house-zoning.html">Zoning Guide</a>
+        </div>
+        <p>&copy; 2026 TinyHomeLiving. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- ARTICLE SCHEMA - CORREGIDO dateModified -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Tiny House Zoning & Permits: The Complete Guide",
+  "image": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200",
+  "genre": "Legal Guide",
+  "keywords": "tiny house, zoning, permits, laws, rv, adu",
+  "url": "https://tinyhomeliving.netlify.app/blog-tiny-house-zoning.html",
+  "datePublished": "2024-05-20",
+  "dateModified": "2026-06-06",
+  "description": "Complete guide to zoning laws, building permits, and legal considerations for tiny houses in the US.",
+  "author": {
+    "@type": "Person",
+    "name": "Alex Torres"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tiny Home Living",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://tinyhomeliving.netlify.app/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tinyhomeliving.netlify.app/blog-tiny-house-zoning.html"
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tiny Home Living: Smart, Minimal & Sustainable | Guías y Planos</title>
+    <meta name="description" content="Descubre el movimiento tiny home: guías de construcción por menos de $15K, planos, vida off-grid, minimalismo y zoning. Únete a millones que viven con menos."/>
+    <meta name="keywords" content="tiny house, tiny home living, small house, minimal living, sustainable living, tiny house plans, off-grid"/>
+    <meta name="robots" content="index, follow"/>
+    <link rel="canonical" href="https://tinyhomeliving.netlify.app"/>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Tiny Home Living – Smart, Minimal & Sustainable"/>
+    <meta property="og:description" content="Your ultimate guide to the tiny house movement. Designs, DIY, off-grid tips & financial freedom."/>
+    <meta property="og:image" content="https://images.unsplash.com/photo-1534239697798-120952b76f2b?w=1200"/>
+    <meta property="og:url" content="https://tinyhomeliving.netlify.app"/>
+    <meta property="og:type" content="website"/>
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="Tiny Home Living – Smart, Minimal & Sustainable"/>
+    <meta name="twitter:description" content="Your ultimate guide to the tiny house movement."/>
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1534239697798-120952b76f2b?w=1200"/>
+
+    <!-- Font Awesome 6 (free) - carga diferida para velocidad -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'"/>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0b0e17;
+            --bg2: #111520;
+            --card: #171c2a;
+            --border: #262d3d;
+            --text: #e8edf5;
+            --text2: #9aa5b9;
+            --accent: #3b82f6;
+            --accent2: #22d3ee;
+            --gradient: linear-gradient(135deg, #3b82f6, #22d3ee);
+            --radius: 18px;
+            --shadow: 0 20px 60px rgba(0,0,0,0.5);
+            --transition: 0.35s cubic-bezier(.4,0,.2,1);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        a { color: var(--accent); text-decoration: none; transition: var(--transition); }
+        a:hover { color: var(--accent2); }
+        img { max-width: 100%; display: block; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER / NAV ===== */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(11,14,23,0.85);
+            backdrop-filter: blur(18px) saturate(1.4);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            transition: var(--transition);
+        }
+        header.scrolled { padding: 8px 0; background: rgba(11,14,23,0.96); }
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo i { margin-right: 6px; -webkit-text-fill-color: unset; color: var(--accent); }
+        nav a {
+            margin-left: 28px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text2);
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+        nav a:hover::after { width: 100%; }
+        nav a:hover { color: var(--text); }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.4rem;
+            color: var(--text);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 24px 80px;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.25) saturate(0.6);
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, transparent 20%, var(--bg) 80%);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 50px;
+            background: rgba(59,130,246,0.15);
+            border: 1px solid rgba(59,130,246,0.25);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent2);
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: clamp(2.6rem, 7vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 18px;
+        }
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text2);
+            max-width: 620px;
+            margin: 0 auto 32px;
+        }
+        .hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(59,130,246,0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(59,130,246,0.08);
+            transform: translateY(-3px);
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        .hero-stats div {
+            text-align: center;
+        }
+        .hero-stats h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-stats p {
+            font-size: 0.85rem;
+            color: var(--text2);
+            margin-top: 2px;
+        }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 90px 0; }
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent2);
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 14px;
+        }
+        .section-sub {
+            color: var(--text2);
+            max-width: 580px;
+            margin-bottom: 48px;
+            font-size: 1.05rem;
+        }
+
+        /* ===== WHY TINY ===== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        .why-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            transition: var(--transition);
+        }
+        .why-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow);
+        }
+        .why-card i {
+            font-size: 2.2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+        }
+        .why-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+        .why-card p { font-size: 0.95rem; color: var(--text2); }
+
+        /* ===== PLANS GALLERY ===== */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+        .plan-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .plan-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow);
+        }
+        .plan-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .plan-card:hover img { transform: scale(1.05); }
+        .plan-body { padding: 24px; }
+        .plan-body h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+        .plan-body .meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: var(--text2);
+            margin-bottom: 10px;
+        }
+        .plan-body .meta i { margin-right: 4px; color: var(--accent); }
+        .plan-body p { font-size: 0.95rem; color: var(--text2); }
+        .plan-body .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* ===== BLOG ===== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+        .blog-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .blog-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow);
+        }
+        .blog-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+        .blog-body { padding: 22px; }
+        .blog-body .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent2);
+            margin-bottom: 6px;
+        }
+        .blog-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+        .blog-body p { font-size: 0.9rem; color: var(--text2); margin-bottom: 10px; }
+        .blog-body .read-more {
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .blog-body .status-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 10px;
+            border-radius: 50px;
+            background: rgba(34,211,238,0.12);
+            color: var(--accent2);
+            border: 1px solid rgba(34,211,238,0.2);
+        }
+        .blog-body .status-badge.coming {
+            background: rgba(251,191,36,0.12);
+            color: #fbbf24;
+            border-color: rgba(251,191,36,0.2);
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .testi-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px;
+            transition: var(--transition);
+        }
+        .testi-card:hover { border-color: var(--accent); }
+        .testi-card .stars { color: #f59e0b; margin-bottom: 12px; }
+        .testi-card p { font-size: 0.95rem; color: var(--text2); font-style: italic; margin-bottom: 16px; }
+        .testi-card .author { display: flex; align-items: center; gap: 12px; }
+        .testi-card .author img {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .testi-card .author h4 { font-size: 0.95rem; font-weight: 600; }
+        .testi-card .author span { font-size: 0.8rem; color: var(--text2); }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 56px 40px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .newsletter h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
+        .newsletter p { color: var(--text2); margin-bottom: 24px; }
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 480px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .newsletter-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        .newsletter-form input:focus { border-color: var(--accent); }
+        .newsletter-form button {
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: none;
+            background: var(--gradient);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(59,130,246,0.3);
+        }
+
+        /* ===== FAQ ===== */
+        .faq-list {
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .faq-q {
+            padding: 18px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1rem;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .faq-q i { transition: var(--transition); color: var(--accent); }
+        .faq-item.active .faq-q i { transform: rotate(180deg); }
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 24px;
+            color: var(--text2);
+            font-size: 0.95rem;
+        }
+        .faq-item.active .faq-a {
+            max-height: 200px;
+            padding: 0 24px 18px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 16px;
+        }
+        .footer-links a { color: var(--text2); font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--text); }
+        footer p { color: var(--text2); font-size: 0.85rem; }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+        .social-links a {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text2);
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+        .social-links a:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav {
+                position: fixed;
+                top: 64px; left: 0; right: 0;
+                background: var(--bg2);
+                border-bottom: 1px solid var(--border);
+                padding: 20px 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                transform: translateY(-120%);
+                transition: var(--transition);
+                opacity: 0;
+            }
+            nav.open {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            nav a { margin-left: 0; }
+            .hero-stats { gap: 24px; }
+            .hero h1 { font-size: clamp(2rem, 10vw, 3rem); }
+            .newsletter { padding: 36px 20px; }
+        }
+    </style>
+    
+    <!-- SCHEMA: ORGANIZATION + WEBSITE -->
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+        "@type": "WebSite",
+        "@id": "https://tinyhomeliving.netlify.app/#website",
+        "url": "https://tinyhomeliving.netlify.app/",
+        "name": "Tiny Home Living",
+        "description": "Smart, Minimal & Sustainable Tiny House Guides",
+        "publisher": { "@id": "https://tinyhomeliving.netlify.app/#organization" },
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://tinyhomeliving.netlify.app/?s={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+        },
+        {
+        "@type": "Organization",
+        "@id": "https://tinyhomeliving.netlify.app/#organization",
+        "name": "Tiny Home Living",
+        "url": "https://tinyhomeliving.netlify.app/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://tinyhomeliving.netlify.app/logo.png"
+        },
+        "sameAs": [
+            "https://www.facebook.com/tinyhomeliving",
+            "https://www.instagram.com/tinyhomeliving",
+            "https://www.pinterest.com/tinyhomeliving"
+        ]
+        }
+    ]
+    }
+    </script>
+
+    <!-- SCHEMA: FAQ PAGE (RICH SNIPPET) -->
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+        "@type": "Question",
+        "name": "Is tiny house living legal?",
+        "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, but regulations vary by state and county. Many states now have ADU (Accessory Dwelling Unit) laws that allow tiny homes. Always check local zoning codes and building permits. See our Zoning Guide for state-by-state details."
+        }
+        },
+        {
+        "@type": "Question",
+        "name": "How much does a tiny house cost?",
+        "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DIY builds start around $10,000–$30,000. Professional builds range $40,000–$80,000. Luxury models can reach $100,000+. That's still 70% less than the average US home. Check our $15K Build Guide for a full DIY breakdown."
+        }
+        },
+        {
+        "@type": "Question",
+        "name": "Can I get a mortgage for a tiny house?",
+        "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Traditional mortgages are rare for tiny homes. Most people pay cash, use personal loans, RV loans, or crowdfunding. Many tiny homeowners build debt-free, which is one of the biggest advantages of the lifestyle."
+        }
+        },
+        {
+        "@type": "Question",
+        "name": "Can I live in a tiny house with a family?",
+        "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely! Many families thrive in 300–500 sq ft homes with loft beds and shared spaces. It strengthens family bonds, reduces household stress, and teaches children the value of experiences over possessions."
+        }
+        },
+        {
+        "@type": "Question",
+        "name": "Do tiny homes hold their value?",
+        "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, well-built tiny homes appreciate similarly to traditional homes. Popular designs on wheels can even appreciate faster due to high demand. Custom builds with quality materials retain the best value."
+        }
+        }
+    ]
+    }
+    </script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XX0MVNF488"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XX0MVNF488');
+    </script>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+    <div class="container nav-wrap">
+        <a href="index.html" class="logo"><i class="fas fa-home"></i> TinyHomeLiving</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <nav id="nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="blog-build-under-15k.html">Blog</a>
+            <a href="#plans">Plans</a>
+            <a href="#faq">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="#newsletter" class="btn btn-primary" style="padding:8px 20px;">Free Guide</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1534239697798-120952b76f2b?w=1600&q=80" alt="Tiny house surrounded by nature trees and mountains sustainable living" loading="lazy"/>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-badge"><i class="fas fa-leaf"></i> The Tiny Living Movement</span>
+            <h1>Own Less. <span>Live More.</span></h1>
+            <p>Join millions of people embracing financial freedom, sustainability, and intentional living — one tiny house at a time.</p>
+            <div class="hero-buttons">
+                <a href="#plans" class="btn btn-primary"><i class="fas fa-compass"></i> Explore Plans</a>
+                <a href="#newsletter" class="btn btn-outline"><i class="fas fa-download"></i> Free Starter Kit</a>
+            </div>
+            <div class="hero-stats">
+                <div><h3>3M+</h3><p>Tiny Homes Worldwide</p></div>
+                <div><h3>$23K</h3><p>Avg. Build Cost</p></div>
+                <div><h3>72%</h3><p>Less Energy Usage</p></div>
+                <div><h3>#1</h3><p>Trending Lifestyle</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHY TINY ===== -->
+    <section id="why">
+        <div class="container">
+            <span class="section-label reveal">Why Go Tiny</span>
+            <h2 class="section-title reveal">The Life-Changing Benefits of Tiny Homes</h2>
+            <p class="section-sub reveal">From massive savings to a lighter footprint, discover why people are downsizing to upsize their happiness.</p>
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Financial Freedom</h3>
+                    <p>Build or buy a tiny home for as little as $10,000–$60,000. No mortgage, no debt — just freedom.</p>
+                </div>
+                <div class="why-card reveal">
+                    <i class="fas fa-globe-americas"></i>
+                    <h3>Eco-Friendly</h3>
+                    <p>Tiny homes use 72% less energy. Add solar panels & composting toilets for a net-zero lifestyle.</p>
+                </div>
+                <div class="why-card reveal">
+                    <i class="fas fa-clock"></i>
+                    <h3>More Time</h3>
+                    <p>Less cleaning, less maintenance, less stuff. Redirect your time toward experiences & people.</p>
+                </div>
+                <div class="why-card reveal">
+                    <i class="fas fa-map-pin"></i>
+                    <h3>Location Freedom</h3>
+                    <p>Park your tiny home near mountains, beaches, or forests. Work remotely and explore everywhere.</p>
+                </div>
+                <div class="why-card reveal">
+                    <i class="fas fa-brain"></i>
+                    <h3>Mental Clarity</h3>
+                    <p>Decluttering your space declutters your mind. Tiny living reduces stress and boosts focus.</p>
+                </div>
+                <div class="why-card reveal">
+                    <i class="fas fa-users"></i>
+                    <h3>Community</h3>
+                    <p>Join a global network of tiny home dwellers. From meetups to online forums, you're never alone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PLANS ===== -->
+    <section id="plans" style="background: var(--bg2);">
+        <div class="container">
+            <span class="section-label reveal">Popular Plans</span>
+            <h2 class="section-title reveal">Beautiful Tiny House Designs</h2>
+            <p class="section-sub reveal">Explore our curated collection of stunning tiny homes. Each design maximizes every square foot.</p>
+            <div class="plans-grid">
+                <div class="plan-card reveal">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80" alt="Modern tiny house interior with wooden walls and cozy living space" loading="lazy"/>
+                    <div class="plan-body">
+                        <h3>The Alpine Retreat</h3>
+                        <div class="meta"><span><i class="fas fa-ruler-combined"></i> 280 sq ft</span><span><i class="fas fa-bed"></i> 1 Bed</span></div>
+                        <p>Modern A-frame with loft bedroom, full kitchen, and a wood-burning stove. Perfect for mountain living.</p>
+                        <p style="font-size:0.85rem; color:var(--text2); margin-top:8px;">
+                            <i class="fas fa-fire"></i> 
+                            <a href="https://www.amazon.com/dp/B004S3HDBO?tag=tinyhomeliv0d-20" target="_blank" rel="nofollow sponsored">Camp Chef Everest 2-Burner Stove</a> 
+                            — perfect for mountain tiny kitchens
+                        </p>
+                        <a href="blog-build-under-15k.html" class="btn-link">View Plans <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="plan-card reveal">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Cozy tiny house living room with natural light and minimalist decor" loading="lazy"/>
+                    <div class="plan-body">
+                        <h3>The Coastal Breeze</h3>
+                        <div class="meta"><span><i class="fas fa-ruler-combined"></i> 320 sq ft</span><span><i class="fas fa-bed"></i> 2 Beds</span></div>
+                        <p>Open-plan design with large windows, a wraparound deck, and outdoor shower. Ideal for beachside lots.</p>
+                        <p style="font-size:0.85rem; color:var(--text2); margin-top:8px;">
+                            <i class="fas fa-book"></i> 
+                            <a href="https://www.amazon.com/dp/1465462708?tag=tinyhomeliv0d-20" target="_blank" rel="nofollow sponsored">Tiny House: Designing, Building & Living</a> 
+                            — the #1 illustrated guide on Amazon
+                        </p>
+                        <a href="blog-minimalism-10-items.html" class="btn-link">View Plans <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="plan-card reveal">
+                    <img src="https://images.unsplash.com/photo-1560185007-5f0bb1866cab?w=600&q=80" alt="Tiny house on wheels parked in nature off-grid ready" loading="lazy"/>
+                    <div class="plan-body">
+                        <h3>The Nomad</h3>
+                        <div class="meta"><span><i class="fas fa-ruler-combined"></i> 200 sq ft</span><span><i class="fas fa-bed"></i> 1 Bed</span></div>
+                        <p>Fully off-grid tiny house on wheels with solar panels, composting toilet, and rainwater catchment.</p>
+                        <p style="font-size:0.85rem; color:var(--text2); margin-top:8px;">
+                            <i class="fas fa-toilet"></i> 
+                            <a href="https://www.amazon.com/dp/B009Z7EKIC?tag=tinyhomeliv0d-20" target="_blank" rel="nofollow sponsored">Nature's Head Composting Toilet</a> 
+                            — #1 rated for off-grid tiny homes
+                        </p>
+                        <a href="blog-solar-setup.html" class="btn-link">View Plans <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BLOG ===== -->
+    <section id="blog">
+        <div class="container">
+            <span class="section-label reveal">From Our Blog</span>
+            <h2 class="section-title reveal">Tiny Living Tips & Inspiration</h2>
+            <p class="section-sub reveal">Expert advice, real stories, and practical guides to start your tiny home journey.</p>
+            <div class="blog-grid">
+
+                <!-- Card 1 - Build Under $15K -->
+                <article class="blog-card reveal">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop" alt="Modern tiny house kitchen with wooden cabinets and natural light" loading="lazy"/>
+                    <div class="blog-body">
+                        <span class="tag">DIY Guide</span>
+                        <h3>How to Build a Tiny Home for Under $15K</h3>
+                        <p>Step-by-step blueprint including materials, tools, and labor-saving hacks. No prior experience needed.</p>
+                        <p style="font-size:0.85rem; color:var(--text2); margin-bottom:8px;">
+                            <i class="fas fa-tools"></i> 
+                            <strong>Recommended:</strong> 
+                            <a href="https://www.amazon.com/dp/B0D7PPG25F?tag=tinyhomeliv0d-20" target="_blank" rel="nofollow sponsored">Jackery Explorer 1000 Solar Generator</a> 
+                            — powers your entire build site
+                        </p>
+                        <a href="blog-build-under-15k.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 2 - Minimalism -->
+                <article class="blog-card reveal">
+                    <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?w=600&q=80" alt="Minimalist bedroom with white bedding and natural materials" loading="lazy"/>
+                    <div class="blog-body">
+                        <span class="tag">Minimalism</span>
+                        <h3>10 Things You Actually Need in a Tiny Home</h3>
+                        <p>Multifunctional furniture, smart storage, and the mindset shift that makes small-space living a joy.</p>
+                        <p style="font-size:0.85rem; color:var(--text2); margin-bottom:8px;">
+                            <i class="fas fa-book"></i> 
+                            <strong>Must-read:</strong> 
+                            <a href="https://www.amazon.com/dp/1465462708?tag=tinyhomeliv0d-20" target="_blank" rel="nofollow sponsored">Tiny House Designing, Building & Living (DK Book)</a> 
+                            — #1 illustrated guide
+                        </p>
+                        <a href="blog-minimalism-10-items.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 3 - Solar Setup -->
+                <article class="blog-card reveal">
+                    <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&q=80" alt="Solar panels installed on small house roof renewable energy" loading="lazy"/>
+                    <div class="blog-body">
+                        <span class="tag">Off-Grid</span>
+                        <h3>Complete Off-Grid Solar Setup for Tiny Homes</h3>
+                        <p>Calculate your energy needs, choose the right panels & batteries, and install it all yourself.</p>
+                        <p style="font-size:0.85rem; color:var(--text2); margin-bottom:8px;">
+                            <i class="fas fa-plug"></i> 
+                            <strong>Top pick:</strong> 
+                            <a href="https://www.amazon.com/dp/B0D7PPG25F?tag=tinyhomeliv0d-20" target="_blank" rel="nofollow sponsored">Jackery Explorer 1000 v2</a> 
+                            — 1070Wh LiFePO4, runs a tiny home
+                        </p>
+                        <a href="blog-solar-setup.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 4 - Zoning Guide -->
+                <article class="blog-card reveal">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="Tiny house with land and zoning permit requirements" loading="lazy"/>
+                    <div class="blog-body">
+                        <span class="tag">Legal Guide</span>
+                        <h3>Tiny House Zoning & Permits: Complete Guide</h3>
+                        <p>State-by-state breakdown of zoning laws, building permits, and legal requirements for tiny houses on wheels and foundations.</p>
+                        <p style="font-size:0.85rem; color:var(--text2); margin-bottom:8px;">
+                            <span class="status-badge"><i class="fas fa-check-circle"></i> New</span>
+                            <strong> Free resource:</strong> Downloadable zoning checklist included
+                        </p>
+                        <a href="blog-tiny-house-zoning.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 5 - Off-Grid Water (Coming Soon - sin broken link) -->
+                <article class="blog-card reveal">
+                    <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=600&q=80" alt="Off-grid water system rainwater collection and filtration" loading="lazy"/>
+                    <div class="blog-body">
+                        <span class="tag">Off-Grid</span>
+                        <h3>Off-Grid Water & Plumbing for Tiny Homes</h3>
+                        <p>Complete guide to water catchment, filtration, pumps, and greywater systems. Live off-grid without sacrificing comfort.</p>
+                        <p style="font-size:0.85rem; color:var(--text2); margin-bottom:8px;">
+                            <span class="status-badge coming"><i class="fas fa-clock"></i> Coming Soon</span>
+                        </p>
+                        <span class="read-more" style="opacity:0.5; cursor:default;">Read More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </article>
+
+                <!-- Card 6 - Heating Options (Coming Soon - sin broken link) -->
+                <article class="blog-card reveal">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80" alt="Tiny house heating options wood stove propane and mini-split" loading="lazy"/>
+                    <div class="blog-body">
+                        <span class="tag">Heating</span>
+                        <h3>Best Heating Options for Tiny Homes</h3>
+                        <p>Propane, wood, electric, and mini-split heat pumps compared. Find the most efficient heating for your tiny house climate.</p>
+                        <p style="font-size:0.85rem; color:var(--text2); margin-bottom:8px;">
+                            <span class="status-badge coming"><i class="fas fa-clock"></i> Coming Soon</span>
+                        </p>
+                        <span class="read-more" style="opacity:0.5; cursor:default;">Read More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials" style="background: var(--bg2);">
+        <div class="container">
+            <span class="section-label reveal">Real Stories</span>
+            <h2 class="section-title reveal">Lives Transformed by Tiny Living</h2>
+            <p class="section-sub reveal">Hear from people who took the leap and never looked back.</p>
+            <div class="testi-grid">
+                <div class="testi-card reveal">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Selling our 3-bedroom house and moving into a tiny home was the best decision we ever made. We now travel full-time."</p>
+                    <div class="author">
+                        <img src="https://i.pravatar.cc/100?img=1" alt="Sarah and Mike tiny home dwellers" loading="lazy"/>
+                        <div><h4>Sarah & Mike</h4><span>2 years tiny living</span></div>
+                    </div>
+                </div>
+                <div class="testi-card reveal">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"I built my tiny home for $18K. No mortgage means I work part-time and spend the rest painting and hiking."</p>
+                    <div class="author">
+                        <img src="https://i.pravatar.cc/100?img=3" alt="James tiny house builder and artist" loading="lazy"/>
+                        <div><h4>James</h4><span>Solo builder & artist</span></div>
+                    </div>
+                </div>
+                <div class="testi-card reveal">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Going off-grid in my tiny home cut my monthly expenses by 80%. I've never felt more free and aligned with nature."</p>
+                    <div class="author">
+                        <img src="https://i.pravatar.cc/100?img=5" alt="Elena off-grid homesteader" loading="lazy"/>
+                        <div><h4>Elena</h4><span>Off-grid homesteader</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq">
+        <div class="container">
+            <span class="section-label reveal">FAQ</span>
+            <h2 class="section-title reveal">Everything You Need to Know</h2>
+            <p class="section-sub reveal">Answers to the most common questions about tiny home living.</p>
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <button class="faq-q">Is tiny house living legal? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-a">Yes, but regulations vary. Many states now have ADU (Accessory Dwelling Unit) laws. Always check local zoning codes and building permits in your area. Check our <a href="blog-tiny-house-zoning.html">Zoning Guide</a> for state-by-state details.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">How much does a tiny house cost? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-a">DIY builds start around $10K–$30K. Professional builds range $40K–$80K. Still 70% less than the average US home. See our <a href="blog-build-under-15k.html">$15K Build Guide</a>.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">Can I get a mortgage for a tiny house? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-a">Traditional mortgages are rare for tiny homes. Most people pay cash, use personal loans, RV loans, or crowdfunding. Many tiny homes are built debt-free.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">Can I live in a tiny house with a family? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-a">Absolutely! Many families thrive in 300–500 sq ft homes with loft beds and shared spaces. It strengthens family bonds and reduces household stress.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">Do tiny homes hold their value? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-a">Yes, well-built tiny homes appreciate similarly to traditional homes. Popular designs on wheels can even appreciate faster due to high demand.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NEWSLETTER ===== -->
+    <section id="newsletter">
+        <div class="container">
+            <div class="newsletter reveal">
+                <i class="fas fa-gift" style="font-size:2.4rem; color:var(--accent2); margin-bottom:8px;"></i>
+                <h2>Get Your Free Tiny Home Starter Kit</h2>
+                <p>Includes 5 floor plans, a budget calculator, and a zoning checklist — delivered to your inbox.</p>
+
+                <!-- MailerLite Universal -->
+                <script>
+                    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+                    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+                    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+                    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+                    ml('account', '2405059');
+                </script>
+
+                <div class="ml-embedded" data-form="N4VxLt"></div>
+
+                <p style="font-size:0.8rem; margin-top:16px; color:var(--text2);">No spam. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="container">
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About</a>
+            <a href="blog-build-under-15k.html">Build Guide</a>
+            <a href="blog-minimalism-10-items.html">Minimalism</a>
+            <a href="blog-solar-setup.html">Solar Guide</a>
+            <a href="blog-tiny-house-zoning.html">Zoning Guide</a>
+        </div>
+        <p>&copy; 2026 TinyHomeLiving. All rights reserved. Built with <i class="fas fa-heart" style="color:var(--accent);"></i> for tiny living.</p>
+    </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // --- Mobile menu ---
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('nav');
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+
+    // Close menu on link click
+    document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', () => nav.classList.remove('open'));
+    });
+
+    // --- Scroll header ---
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // --- FAQ accordion ---
+    document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.parentElement;
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        });
+    });
+
+    // --- Scroll reveal ---
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

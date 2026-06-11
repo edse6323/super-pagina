@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Contact Us – Tiny Home Living</title>
+    <meta name="description" content="Get in touch with TinyHomeLiving. We'd love to hear from you about tiny houses, partnerships, or questions."/>
+    <meta name="robots" content="index, follow"/>
+    <link rel="canonical" href="https://tinyhomeliving.netlify.app/contact.html"/>
+
+    <meta property="og:title" content="Contact Us – Tiny Home Living"/>
+    <meta property="og:description" content="Get in touch with TinyHomeLiving."/>
+    <meta property="og:image" content="https://images.unsplash.com/photo-1534239697798-120952b76f2b?w=1200"/>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0b0e17; --bg2: #111520; --card: #171c2a; --border: #262d3d;
+            --text: #e8edf5; --text2: #9aa5b9; --accent: #3b82f6; --accent2: #22d3ee;
+            --gradient: linear-gradient(135deg, #3b82f6, #22d3ee);
+            --radius: 18px; --transition: 0.35s cubic-bezier(.4,0,.2,1);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text);
+            line-height: 1.7; overflow-x: hidden;
+        }
+        a { color: var(--accent); text-decoration: none; transition: var(--transition); }
+        a:hover { color: var(--accent2); }
+        img { max-width: 100%; }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(11,14,23,0.96); border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+        .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
+        .logo {
+            font-size: 1.4rem; font-weight: 800;
+            background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .logo i { margin-right: 6px; -webkit-text-fill-color: unset; color: var(--accent); }
+        nav a { margin-left: 24px; font-size: 0.9rem; font-weight: 500; color: var(--text2); }
+        nav a:hover { color: var(--text); }
+
+        .page { padding: 120px 0 60px; }
+        .page h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -1px; }
+        .page h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .page .subtitle { color: var(--text2); font-size: 1.05rem; margin-bottom: 40px; }
+
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+        @media (max-width: 650px) { .contact-grid { grid-template-columns: 1fr; } }
+
+        .contact-info { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; }
+        .contact-info h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; color: var(--accent2); }
+        .contact-info .item { display: flex; gap: 14px; margin-bottom: 20px; }
+        .contact-info .item i { font-size: 1.3rem; color: var(--accent); margin-top: 2px; width: 24px; }
+        .contact-info .item h4 { font-size: 0.95rem; font-weight: 600; }
+        .contact-info .item p { font-size: 0.9rem; color: var(--text2); }
+
+        .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; }
+        .contact-form h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; color: var(--accent2); }
+        .contact-form label { font-size: 0.9rem; font-weight: 500; margin-bottom: 4px; display: block; }
+        .contact-form input, .contact-form textarea, .contact-form select {
+            width: 100%; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--bg); color: var(--text); font-size: 0.95rem; font-family: inherit;
+            outline: none; transition: var(--transition); margin-bottom: 16px;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
+        .contact-form textarea { min-height: 120px; resize: vertical; }
+        .contact-form button {
+            padding: 12px 28px; border-radius: 50px; border: none;
+            background: var(--gradient); color: #fff; font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px;
+        }
+        .contact-form button:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(59,130,246,0.35); }
+
+        .faq-section { margin-top: 40px; }
+        .faq-section h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; color: var(--accent2); }
+        .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+        .faq-q {
+            padding: 16px 20px; font-weight: 600; cursor: pointer; display: flex;
+            justify-content: space-between; align-items: center; background: none; border: none;
+            color: var(--text); font-size: 0.95rem; width: 100%; text-align: left; font-family: inherit;
+        }
+        .faq-q i { transition: var(--transition); color: var(--accent); }
+        .faq-item.active .faq-q i { transform: rotate(180deg); }
+        .faq-a {
+            max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 20px; color: var(--text2); font-size: 0.9rem;
+        }
+        .faq-item.active .faq-a { max-height: 200px; padding: 0 20px 16px; }
+
+        footer { border-top: 1px solid var(--border); padding: 30px 0 20px; text-align: center; margin-top: 40px; }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-bottom: 12px; }
+        .footer-links a { color: var(--text2); font-size: 0.85rem; }
+        .footer-links a:hover { color: var(--text); }
+        footer p { color: var(--text2); font-size: 0.8rem; }
+
+        @media (max-width: 600px) {
+            nav a { margin-left: 12px; font-size: 0.8rem; }
+            .page h1 { font-size: 1.8rem; }
+        }
+    </style>
+    
+    <!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-XX0MVNF488"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'G-XX0MVNF488');
+	</script>
+</head>
+<body>
+
+<header>
+    <div class="container nav-wrap">
+        <a href="index.html" class="logo"><i class="fas fa-home"></i> TinyHomeLiving</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
+    </div>
+</header>
+
+<section class="page">
+    <div class="container">
+        <h1>Contact <span>Us</span></h1>
+        <p class="subtitle">Have a question, a tiny house story, or want to collaborate? We'd love to hear from you.</p>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h2><i class="fas fa-info-circle"></i> Get in Touch</h2>
+                <div class="item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>hello@tinyhomeliving.netlify.app</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Response Time</h4>
+                        <p>We reply within 24 hours, Mon–Fri</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <i class="fas fa-comments"></i>
+                    <div>
+                        <h4>Social</h4>
+                        <p>Follow us on <a href="#">Facebook</a>, <a href="#">Instagram</a>, and <a href="#">Pinterest</a></p>
+                    </div>
+                </div>
+                <div class="item">
+                    <i class="fas fa-handshake"></i>
+                    <div>
+                        <h4>Partnerships</h4>
+                        <p>Brands, builders, and affiliate inquiries welcome.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2><i class="fas fa-paper-plane"></i> Send a Message</h2>
+                <!-- IMPORTANTE: Reemplaza 'xyzkab12' con tu ID real de Formspree -->
+                <form action="https://formspree.io/f/xyzkab12" method="POST">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="name" required/>
+
+                    <label for="email">Your Email *</label>
+                    <input type="email" id="email" name="email" required/>
+
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject">
+                        <option value="general">General Question</option>
+                        <option value="building">Tiny House Building Help</option>
+                        <option value="product">Product Recommendation</option>
+                        <option value="partner">Partnership / Advertising</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required></textarea>
+
+                    <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <h2>❓ Quick Answers</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-q">Do you offer consulting or personalized floor plans? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-a">Not yet, but we're working on it! Join our newsletter to be the first to know when we launch premium design services.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Can I contribute an article or story? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-a">Absolutely! We love featuring guest posts from tiny house builders and dwellers. Send your pitch via the form above.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Do you accept sponsored content or ads? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-a">Yes, we work with relevant brands in the tiny house, outdoor, and sustainable living space. Reach out for our media kit.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
+        <p>&copy; 2026 TinyHomeLiving. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.parentElement;
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        });
+    });
+</script>
+
+<!-- CONTACT PAGE SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "url": "https://tinyhomeliving.netlify.app/contact.html",
+  "dateModified": "2026-06-06",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "TinyHomeLiving",
+    "url": "https://tinyhomeliving.netlify.app",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "hello@tinyhomeliving.netlify.app",
+      "contactType": "customer service",
+      "areaServed": "US",
+      "availableLanguage": ["English"]
+    }
+  }
+}
+</script>
+
+</body>
+</html>
