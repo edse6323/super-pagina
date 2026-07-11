@@ -10,10 +10,11 @@
 
     <meta property="og:title" content="About Us – Tiny Home Living"/>
     <meta property="og:description" content="Learn about TinyHomeLiving — our mission, our story, and why we're passionate about tiny house living."/>
-    <meta property="og:image" content="https://images.unsplash.com/photo-1534239697798-120952b76f2b?w=1200"/>
+    <meta property="og:image" content="https://tinyhomeliving.netlify.app/images/hero.webp"/>
     <meta property="og:url" content="https://tinyhomeliving.netlify.app/about.html"/>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <!-- Font Awesome 6 - carga diferida -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'"/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
@@ -37,8 +38,15 @@
 
         header {
             position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            background: rgba(11,14,23,0.96); border-bottom: 1px solid var(--border);
+            background: rgba(11,14,23,0.85);
+            backdrop-filter: blur(18px) saturate(1.4);
+            border-bottom: 1px solid var(--border);
             padding: 14px 0;
+            transition: 0.35s cubic-bezier(.4,0,.2,1);
+        }
+        header.scrolled { 
+            padding: 8px 0; 
+            background: rgba(11,14,23,0.96); 
         }
         .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
         .logo {
@@ -60,7 +68,8 @@
         .page ul li i { color: var(--accent); margin-right: 8px; }
 
         .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin: 32px 0; }
-        .team-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; text-align: center; }
+        .team-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; text-align: center; transition: var(--transition); }
+        .team-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
         .team-card img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; border: 3px solid var(--accent); }
         .team-card h3 { font-size: 1.05rem; font-weight: 700; }
         .team-card p { font-size: 0.85rem; color: var(--text2); }
@@ -81,28 +90,47 @@
         .footer-links a:hover { color: var(--text); }
         footer p { color: var(--text2); font-size: 0.8rem; }
 
-        @media (max-width: 600px) {
-            nav a { margin-left: 12px; font-size: 0.8rem; }
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav {
+                position: fixed;
+                top: 64px; left: 0; right: 0;
+                background: var(--bg2);
+                border-bottom: 1px solid var(--border);
+                padding: 20px 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                transform: translateY(-120%);
+                transition: var(--transition);
+                opacity: 0;
+            }
+            nav.open {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            nav a { margin-left: 0; }
             .page h1 { font-size: 1.8rem; }
         }
     </style>
     
     <!-- Google tag (gtag.js) -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-XX0MVNF488"></script>
-	<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag(){dataLayer.push(arguments);}
-		gtag('js', new Date());
-
-		gtag('config', 'G-XX0MVNF488');
-	</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XX0MVNF488"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XX0MVNF488');
+    </script>
 </head>
 <body>
 
-<header>
+<header id="header">
     <div class="container nav-wrap">
         <a href="index.html" class="logo"><i class="fas fa-home"></i> TinyHomeLiving</a>
-        <nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <nav id="nav">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
@@ -191,6 +219,26 @@
     "description": "We help people design, build, and live in tiny homes — without going broke or losing their minds."
   }
 }
+</script>
+
+<script>
+    // --- Menú Mobile ---
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('nav');
+    if(toggle && nav) {
+        toggle.addEventListener('click', () => nav.classList.toggle('open'));
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => nav.classList.remove('open'));
+        });
+    }
+
+    // --- Efecto Scroll del Header ---
+    const header = document.getElementById('header');
+    if(header) {
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 60);
+        });
+    }
 </script>
 
 </body>

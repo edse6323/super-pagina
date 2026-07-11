@@ -11,7 +11,7 @@
     <!-- Open Graph -->
     <meta property="og:title" content="10 Things You Actually Need in a Tiny Home"/>
     <meta property="og:description" content="Multifunctional furniture, smart storage, and the mindset shift that makes small-space living a joy."/>
-    <meta property="og:image" content="https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1200"/>
+    <meta property="og:image" content="https://tinyhomeliving.netlify.app/images/blog-minimalism.webp"/>
     <meta property="og:url" content="https://tinyhomeliving.netlify.app/blog-minimalism-10-items.html"/>
     <meta property="og:type" content="article"/>
 
@@ -19,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="10 Things You Actually Need in a Tiny Home – Tiny Home Living"/>
     <meta name="twitter:description" content="The essential items you truly need in a tiny house. Multifunctional furniture, smart storage, and the minimalist mindset for small-space living."/>
-    <meta name="twitter:image" content="https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1200"/>
+    <meta name="twitter:image" content="https://tinyhomeliving.netlify.app/images/blog-minimalism.webp"/>
 
     <!-- Font Awesome 6 (free) - carga diferida -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'"/>
@@ -44,7 +44,15 @@
 
         header {
             position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            background: rgba(11,14,23,0.96); border-bottom: 1px solid var(--border); padding: 14px 0;
+            background: rgba(11,14,23,0.85);
+            backdrop-filter: blur(18px) saturate(1.4);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            transition: 0.35s cubic-bezier(.4,0,.2,1);
+        }
+        header.scrolled { 
+            padding: 8px 0; 
+            background: rgba(11,14,23,0.96); 
         }
         .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
         .logo {
@@ -102,8 +110,27 @@
         .footer-links a:hover { color: var(--text); }
         footer p { color: var(--text2); font-size: 0.8rem; }
 
-        @media (max-width: 600px) {
-            nav a { margin-left: 12px; font-size: 0.8rem; }
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav {
+                position: fixed;
+                top: 64px; left: 0; right: 0;
+                background: var(--bg2);
+                border-bottom: 1px solid var(--border);
+                padding: 20px 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                transform: translateY(-120%);
+                transition: var(--transition);
+                opacity: 0;
+            }
+            nav.open {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            nav a { margin-left: 0; }
             .article h1 { font-size: 1.6rem; }
             .product-card { flex-direction: column; }
         }
@@ -120,10 +147,11 @@
 </head>
 <body>
 
-<header>
+<header id="header">
     <div class="container nav-wrap">
         <a href="index.html" class="logo"><i class="fas fa-home"></i> TinyHomeLiving</a>
-        <nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <nav id="nav">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
@@ -139,7 +167,7 @@
             <h1>10 Things You Actually Need in a Tiny Home</h1>
             <p class="meta"><i class="fas fa-user"></i> By Maya Chen · <i class="fas fa-clock"></i> 14 min read · Updated June 2026</p>
 
-            <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?w=800&q=80" alt="Minimalist tiny home bedroom with white bedding and natural light" class="featured-img" loading="lazy"/>
+            <img src="images/blog-minimalism.webp" alt="Minimalist tiny home bedroom with white bedding and natural light" class="featured-img"/>
 
             <p>When I moved into my 180 sq ft tiny home, I made a classic mistake: I tried to bring everything from my apartment. Within a week, I couldn't walk without tripping over stuff. The truth is, <strong>tiny living isn't about fitting your old life into a smaller space — it's about redesigning your life entirely.</strong></p>
 
@@ -299,7 +327,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "10 Things You Actually Need in a Tiny Home",
-  "image": "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1200",
+  "image": "https://tinyhomeliving.netlify.app/images/blog-minimalism.webp",
   "genre": "Minimalism Guide",
   "keywords": "tiny house, minimalism, storage, furniture, off-grid",
   "url": "https://tinyhomeliving.netlify.app/blog-minimalism-10-items.html",
@@ -323,6 +351,26 @@
     "@id": "https://tinyhomeliving.netlify.app/blog-minimalism-10-items.html"
   }
 }
+</script>
+
+<script>
+    // --- Menú Mobile ---
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('nav');
+    if(toggle && nav) {
+        toggle.addEventListener('click', () => nav.classList.toggle('open'));
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => nav.classList.remove('open'));
+        });
+    }
+
+    // --- Efecto Scroll del Header ---
+    const header = document.getElementById('header');
+    if(header) {
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 60);
+        });
+    }
 </script>
 
 </body>

@@ -11,7 +11,7 @@
     <!-- Open Graph -->
     <meta property="og:title" content="How to Build a Tiny Home for Under $15K"/>
     <meta property="og:description" content="Step-by-step blueprint including materials, tools, and labor-saving hacks. No prior experience needed."/>
-    <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200"/>
+    <meta property="og:image" content="https://tinyhomeliving.netlify.app/images/blog-build.webp"/>
     <meta property="og:url" content="https://tinyhomeliving.netlify.app/blog-build-under-15k.html"/>
     <meta property="og:type" content="article"/>
 
@@ -19,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="How to Build a Tiny Home for Under $15K – Tiny Home Living"/>
     <meta name="twitter:description" content="Complete step-by-step guide to building a tiny house for under $15,000. Materials list, tools, budget, and labor-saving tips."/>
-    <meta name="twitter:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200"/>
+    <meta name="twitter:image" content="https://tinyhomeliving.netlify.app/images/blog-build.webp"/>
 
     <!-- Font Awesome 6 (free) - carga diferida -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'"/>
@@ -44,7 +44,15 @@
 
         header {
             position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            background: rgba(11,14,23,0.96); border-bottom: 1px solid var(--border); padding: 14px 0;
+            background: rgba(11,14,23,0.85);
+            backdrop-filter: blur(18px) saturate(1.4);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            transition: 0.35s cubic-bezier(.4,0,.2,1);
+        }
+        header.scrolled { 
+            padding: 8px 0; 
+            background: rgba(11,14,23,0.96); 
         }
         .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
         .logo {
@@ -97,8 +105,27 @@
         .footer-links a:hover { color: var(--text); }
         footer p { color: var(--text2); font-size: 0.8rem; }
 
-        @media (max-width: 600px) {
-            nav a { margin-left: 12px; font-size: 0.8rem; }
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav {
+                position: fixed;
+                top: 64px; left: 0; right: 0;
+                background: var(--bg2);
+                border-bottom: 1px solid var(--border);
+                padding: 20px 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                transform: translateY(-120%);
+                transition: var(--transition);
+                opacity: 0;
+            }
+            nav.open {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            nav a { margin-left: 0; }
             .article h1 { font-size: 1.6rem; }
         }
     </style>
@@ -112,12 +139,14 @@
         gtag('config', 'G-XX0MVNF488');
     </script>
 </head>
+
 <body>
 
-<header>
+<header id="header">
     <div class="container nav-wrap">
         <a href="index.html" class="logo"><i class="fas fa-home"></i> TinyHomeLiving</a>
-        <nav>
+		<button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+	    <nav id="nav">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
@@ -133,7 +162,7 @@
             <h1>How to Build a Tiny Home for Under $15K</h1>
             <p class="meta"><i class="fas fa-user"></i> By Alex Torres · <i class="fas fa-clock"></i> 12 min read · Updated June 2026</p>
 
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop" alt="Modern tiny house kitchen and living area" class="featured-img" loading="lazy"/>
+            <img src="images/blog-build.webp" alt="Modern tiny house kitchen and living area" class="featured-img"/>
 
             <p>Can you really build a tiny house for under $15,000? <strong>Yes. Absolutely.</strong> Thousands of people have done it, and you can too — even if you've never built anything more complicated than a bookshelf.</p>
             <p>In this complete guide, I'll show you exactly how to build a <strong>200 sq ft tiny home on a trailer</strong> for less than $15K. I've broken it down into clear steps with a detailed materials list, tools you'll need, and the exact order of operations.</p>
@@ -283,7 +312,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "How to Build a Tiny Home for Under $15K",
-  "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200",
+  "image": "https://tinyhomeliving.netlify.app/images/blog-build.webp",
   "genre": "Tiny House Guide",
   "keywords": "tiny house, diy, build, budget, off-grid",
   "url": "https://tinyhomeliving.netlify.app/blog-build-under-15k.html",
@@ -309,5 +338,24 @@
 }
 </script>
 
+<script>
+    // --- Menú Mobile ---
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('nav');
+    if(toggle && nav) {
+        toggle.addEventListener('click', () => nav.classList.toggle('open'));
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => nav.classList.remove('open'));
+        });
+    }
+
+    // --- Efecto Scroll del Header ---
+    const header = document.getElementById('header');
+    if(header) {
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 60);
+        });
+    }
+</script>
 </body>
 </html>

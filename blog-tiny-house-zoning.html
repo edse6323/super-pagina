@@ -11,7 +11,7 @@
     <!-- Open Graph -->
     <meta property="og:title" content="Tiny House Zoning & Permits: The Complete Guide"/>
     <meta property="og:description" content="State-by-state breakdown of zoning laws, building permits, and legal requirements for tiny houses on wheels and foundations."/>
-    <meta property="og:image" content="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200"/>
+    <meta property="og:image" content="https://tinyhomeliving.netlify.app/images/blog-zoning.webp"/>
     <meta property="og:url" content="https://tinyhomeliving.netlify.app/blog-tiny-house-zoning.html"/>
     <meta property="og:type" content="article"/>
 
@@ -19,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="Tiny House Zoning & Permits: The Complete Guide – Tiny Home Living"/>
     <meta name="twitter:description" content="Complete guide to zoning laws, building permits, and legal considerations for tiny houses in the US."/>
-    <meta name="twitter:image" content="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200"/>
+    <meta name="twitter:image" content="https://tinyhomeliving.netlify.app/images/blog-zoning.webp"/>
 
     <!-- Font Awesome 6 - carga diferida -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'"/>
@@ -44,7 +44,15 @@
 
         header {
             position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            background: rgba(11,14,23,0.96); border-bottom: 1px solid var(--border); padding: 14px 0;
+            background: rgba(11,14,23,0.85);
+            backdrop-filter: blur(18px) saturate(1.4);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            transition: 0.35s cubic-bezier(.4,0,.2,1);
+        }
+        header.scrolled { 
+            padding: 8px 0; 
+            background: rgba(11,14,23,0.96); 
         }
         .nav-wrap { display: flex; align-items: center; justify-content: space-between; }
         .logo {
@@ -91,8 +99,27 @@
         .footer-links a:hover { color: var(--text); }
         footer p { color: var(--text2); font-size: 0.8rem; }
 
-        @media (max-width: 600px) {
-            nav a { margin-left: 12px; font-size: 0.8rem; }
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav {
+                position: fixed;
+                top: 64px; left: 0; right: 0;
+                background: var(--bg2);
+                border-bottom: 1px solid var(--border);
+                padding: 20px 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                transform: translateY(-120%);
+                transition: var(--transition);
+                opacity: 0;
+            }
+            nav.open {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            nav a { margin-left: 0; }
             .article h1 { font-size: 1.6rem; }
         }
     </style>
@@ -108,10 +135,11 @@
 </head>
 <body>
 
-<header>
+<header id="header">
     <div class="container nav-wrap">
         <a href="index.html" class="logo"><i class="fas fa-home"></i> TinyHomeLiving</a>
-        <nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <nav id="nav">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
@@ -127,7 +155,7 @@
             <h1>Tiny House Zoning & Permits: The Complete Guide</h1>
             <p class="meta"><i class="fas fa-user"></i> By Alex Torres · <i class="fas fa-clock"></i> 10 min read</p>
 
-            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80" alt="Tiny house on a plot of land with trees zoning and permits guide" class="featured-img" loading="lazy"/>
+            <img src="images/blog-zoning.webp" alt="Tiny house on a plot of land with trees zoning and permits guide" class="featured-img"/>
 
             <p>One of the biggest myths about tiny houses is that they're illegal everywhere. The truth is more nuanced: <strong>tiny houses are legal in most places, but the path to legality depends on how you classify your home.</strong></p>
 
@@ -192,13 +220,13 @@
     </div>
 </footer>
 
-<!-- ARTICLE SCHEMA - CORREGIDO dateModified -->
+<!-- ARTICLE SCHEMA -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Tiny House Zoning & Permits: The Complete Guide",
-  "image": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200",
+  "image": "https://tinyhomeliving.netlify.app/images/blog-zoning.webp",
   "genre": "Legal Guide",
   "keywords": "tiny house, zoning, permits, laws, rv, adu",
   "url": "https://tinyhomeliving.netlify.app/blog-tiny-house-zoning.html",
@@ -222,6 +250,26 @@
     "@id": "https://tinyhomeliving.netlify.app/blog-tiny-house-zoning.html"
   }
 }
+</script>
+
+<script>
+    // --- Menú Mobile ---
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('nav');
+    if(toggle && nav) {
+        toggle.addEventListener('click', () => nav.classList.toggle('open'));
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => nav.classList.remove('open'));
+        });
+    }
+
+    // --- Efecto Scroll del Header ---
+    const header = document.getElementById('header');
+    if(header) {
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 60);
+        });
+    }
 </script>
 
 </body>
